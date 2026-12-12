@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "CLI structured module generator for React, Next.js, and React Native",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NunoFernandesSa/rxarch.git"
+  },
+  "homepage": "https://github.com/NunoFernandesSa/rxarch#readme",
+  "bugs": {
+    "url": "https://github.com/NunoFernandesSa/rxarch/issues"
+  },
   "bin": {
     "rxarch": "./dist/cli.js"
   },
