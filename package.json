@@ -1,0 +1,39 @@
+{
+  "name": "rxarch",
+  "version": "0.1.0",
+  "description": "CLI structured module generator for React, Next.js, and React Native",
+  "type": "module",
+  "bin": {
+    "rxarch": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm --clean",
+    "dev": "tsup src/cli.ts --format esm --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cli",
+    "scaffold",
+    "scaffolding",
+    "generator",
+    "boilerplate",
+    "codegen",
+    "react",
+    "nextjs",
+    "react-native",
+    "typescript"
+  ],
+  "author": "Nuno Sa",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "commander": "^15.1.0"
+  }
+}
