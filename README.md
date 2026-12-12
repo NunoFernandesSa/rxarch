@@ -1,8 +1,20 @@
 # rxarch
 
+[![npm version](https://img.shields.io/npm/v/rxarch.svg)](https://www.npmjs.com/package/rxarch)
+[![license](https://img.shields.io/npm/l/rxarch.svg)](https://github.com/NunoFernandesSa/rxarch/blob/main/LICENSE)
+[![CI](https://github.com/NunoFernandesSa/rxarch/actions/workflows/ci.yml/badge.svg)](https://github.com/NunoFernandesSa/rxarch/actions/workflows/ci.yml)
+[![node](https://img.shields.io/node/v/rxarch.svg)](https://nodejs.org)
+
 A CLI scaffolder that standardizes and speeds up file generation in **React**, **Next.js**, and **React Native** projects.
 
 `rxarch` creates modules and components that follow consistent naming conventions, resolves paths automatically (`src/`, `app/`, or the project root), and adapts to your framework, language, and styling choices.
+
+## Why rxarch?
+
+- **Stop hand-writing boilerplate.** One command creates the folder, the component, the hook, the service, the types, and the barrel entry.
+- **Consistent by construction.** Names are always `kebab-case` folders, `PascalCase` components, `camelCase` hooks — no more drifting conventions.
+- **Framework aware.** The right output for React, Next.js, and React Native (inline `StyleSheet` instead of CSS).
+- **Adopt gradually.** Run it on a new feature folder without touching the rest of your codebase.
 
 ## Features
 
@@ -13,6 +25,8 @@ A CLI scaffolder that standardizes and speeds up file generation in **React**, *
 - **Safe by default** — `--dry-run` to preview, `--force` to overwrite.
 
 ## Installation
+
+> Requires **Node.js 22 or later**.
 
 ```bash
 # Install globally
