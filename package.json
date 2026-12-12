@@ -20,6 +20,8 @@
   "scripts": {
     "build": "tsup src/cli.ts --format esm --clean",
     "dev": "tsup src/cli.ts --format esm --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -39,7 +41,11 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "commander": "^15.1.0"

@@ -6,12 +6,10 @@ import {
   RxarchConfig,
   StyleMode,
 } from "../types/types.js";
-import {
-  detectFramework,
-  detectLanguage,
-  pathOrFileExists,
-} from "../utils/utils.js";
+
 import { CONFIG_FILE_NAME, DEFAULT_CONFIG } from "../constants/constants.js";
+import { pathOrFileExists } from "../io/pathExists.js";
+import { detectFramework, detectLanguage } from "./detection.js";
 
 /**
  * Creates a configuration file in the specified root directory.

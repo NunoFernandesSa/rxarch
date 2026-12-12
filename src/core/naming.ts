@@ -1,5 +1,19 @@
 import { ModuleNames } from "../types/types.js";
-import { splitWords } from "../utils/utils.js";
+
+/**
+ * Splits an arbitrary identifier into lowercased words.
+ * Handles camelCase / PascalCase and any non-alphanumeric separator.
+ */
+export function splitWords(input: string): string[] {
+  return input
+    .trim()
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[^a-zA-Z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.toLowerCase());
+}
 
 /**
  * Builds module names in kebab-case, PascalCase, and camelCase from a raw module name.

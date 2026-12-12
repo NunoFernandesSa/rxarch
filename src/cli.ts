@@ -1,19 +1,11 @@
 #!/usr/bin/env node
 
-import path from "node:path";
 import { Command } from "commander";
 import pkg from "../package.json" with { type: "json" };
-import {
-  createConfigFile,
-  loadConfig,
-  resolveComponentsDir,
-  resolveModulesDir,
-} from "./core/config.js";
-import { buildModuleNames } from "./core/naming.js";
-import { writeModuleFiles } from "./core/writer.js";
-import { buildComponentFiles } from "./templates/componentFiles.js";
-import { buildModuleFiles } from "./templates/moduleFiles.js";
-import { handleError, pathOrFileExists } from "./utils/utils.js";
+import { handleError } from "./utils/errors.js";
+import { runInit } from "./commands/init.js";
+import { runMod } from "./commands/mod.js";
+import { runCmp } from "./commands/cmp.js";
 
 /**
  * @description Command-line interface for rxarch.
@@ -37,8 +29,7 @@ program
   .option("--force", "Override the existing configuration file.")
   .action(async (options: { force?: boolean }) => {
     try {
-      const configPath = await createConfigFile(process.cwd(), options);
-      console.log("Config file created : ", configPath);
+      await runInit(process.cwd(), options);
     } catch (error) {
       handleError(error);
     }
@@ -74,14 +65,7 @@ Examples:
       },
     ) => {
       try {
-        const names = buildModuleNames(name);
-        const config = await loadConfig(process.cwd());
-        const modulesDir = await resolveModulesDir(process.cwd(), config);
-        const files = buildModuleFiles(modulesDir, names, config, {
-          css: options.css === true,
-          noCss: options.css === false,
-        });
-        await writeModuleFiles(files, options);
+        await runMod(name, options, process.cwd());
       } catch (error) {
         handleError(error);
       }
@@ -121,30 +105,7 @@ Examples:
       },
     ) => {
       try {
-        const config = await loadConfig(process.cwd());
-        const componentsDir = await resolveComponentsDir(process.cwd(), config);
-
-        const targetNames = buildModuleNames(child ?? name);
-        let componentDir = path.join(componentsDir, targetNames.kebabCase);
-
-        if (child) {
-          const parentNames = buildModuleNames(name);
-          const parentDir = path.join(componentsDir, parentNames.kebabCase);
-
-          if (!(await pathOrFileExists(parentDir))) {
-            throw new Error(
-              `Parent component "${parentNames.pascalCase}" does not exist. Run "rxarch cmp ${parentNames.kebabCase}" first.`,
-            );
-          }
-
-          componentDir = path.join(parentDir, targetNames.kebabCase);
-        }
-
-        const files = buildComponentFiles(componentDir, targetNames, config, {
-          css: options.css === true,
-          noCss: options.css === false,
-        });
-        await writeModuleFiles(files, options);
+        await runCmp(name, child, options, process.cwd());
       } catch (error) {
         handleError(error);
       }

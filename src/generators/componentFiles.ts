@@ -5,7 +5,7 @@ import {
   ModuleNames,
   RxarchConfig,
 } from "../types/types.js";
-import { shouldGenerateCss } from "../utils/utils.js";
+import { shouldGenerateCss } from "../core/styles.js";
 
 /**
  * Builds component files for a given module.

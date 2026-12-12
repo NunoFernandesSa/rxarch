@@ -120,6 +120,31 @@ Notes:
 | `--css`     | `mod`, `cmp`         | Force CSS file generation.                                        |
 | `--no-css`  | `mod`, `cmp`         | Skip CSS file generation.                                         |
 
+## Development
+
+```bash
+npm install        # install dependencies
+npm test           # run the test suite (Vitest)
+npm run test:watch # run tests in watch mode
+npm run build      # bundle the CLI into dist/
+```
+
+### Project structure
+
+```
+src/
+├── cli.ts          # entry point (Commander setup)
+├── commands/       # one file per command (init / mod / cmp)
+├── core/           # pure business logic (config, naming, detection, styles)
+├── generators/     # file factories (names + config -> GeneratedFile[])
+├── io/             # filesystem side effects (path checks, writer)
+├── constants/      # shared defaults
+├── types/          # shared TypeScript types
+└── utils/          # generic helpers
+```
+
+Dependency rule: `cli -> commands -> (core, generators, io)`. The `core` and `generators` layers are pure (no disk access), which keeps them easy to test.
+
 ## License
 
 MIT

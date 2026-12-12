@@ -1,14 +1,12 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { GeneratedFile, WriteOptions } from "../types/types.js";
-import { pathOrFileExists } from "../utils/utils.js";
+import { pathOrFileExists } from "./pathExists.js";
 
 /**
- * Core file writer module for rxarch.
- * Provides functionality to generate and write architecture files,
- * templates, and project structure definitions to the filesystem.
- * Handles file creation, directory setup, and content formatting
- * based on parsed architecture configurations.
+ * Writes generated files to disk.
+ * Skips existing files unless `force` is set, and only logs intended
+ * actions when `dryRun` is active.
  */
 export async function writeModuleFiles(
   files: GeneratedFile[],
