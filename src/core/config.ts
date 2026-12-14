@@ -132,7 +132,10 @@ export async function resolveModulesDir(
     return path.join(rootDir, "src", "modules");
   }
 
-  if (await pathOrFileExists(path.join(rootDir, "app"))) {
+  if (
+    config.framework !== "react-native" &&
+    (await pathOrFileExists(path.join(rootDir, "app")))
+  ) {
     return path.join(rootDir, "app", "modules");
   }
 
@@ -159,7 +162,10 @@ export async function resolveComponentsDir(
     return path.join(rootDir, "src", "components");
   }
 
-  if (await pathOrFileExists(path.join(rootDir, "app"))) {
+  if (
+    config.framework !== "react-native" &&
+    (await pathOrFileExists(path.join(rootDir, "app")))
+  ) {
     return path.join(rootDir, "app", "components");
   }
 

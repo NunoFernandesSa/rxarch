@@ -133,11 +133,27 @@ describe("resolveModulesDir", () => {
       path.join(dir, "modules"),
     );
   });
+
+  it("never uses app/ for react-native", async () => {
+    await mkdir(path.join(dir, "app"));
+    const rn = { ...DEFAULT_CONFIG, framework: "react-native" as const };
+    await expect(resolveModulesDir(dir, rn)).resolves.toBe(
+      path.join(dir, "modules"),
+    );
+  });
 });
 
 describe("resolveComponentsDir", () => {
   it("falls back to components when nothing exists", async () => {
     await expect(resolveComponentsDir(dir, DEFAULT_CONFIG)).resolves.toBe(
+      path.join(dir, "components"),
+    );
+  });
+
+  it("never uses app/ for react-native", async () => {
+    await mkdir(path.join(dir, "app"));
+    const rn = { ...DEFAULT_CONFIG, framework: "react-native" as const };
+    await expect(resolveComponentsDir(dir, rn)).resolves.toBe(
       path.join(dir, "components"),
     );
   });
