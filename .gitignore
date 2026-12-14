@@ -27,3 +27,7 @@ Thumbs.db
 
 # Tooling / visual artifacts
 .screenshots/
+
+
+#TODO : delete when tests end
+test-app/
