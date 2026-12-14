@@ -72,7 +72,7 @@ export function buildModuleFiles(
   // 5. Main component of the module
   const componentParams = isTs ? `{ id }: ${pascalCase}Props` : `{ id }`;
   const propsImport = isTs
-    ? `import type { ${pascalCase}Props } from '../types/${kebabCase}.types.js';\n`
+    ? `import type { ${pascalCase}Props } from '../types/${kebabCase}.types';\n`
     : "";
   const cssImport = includeCss
     ? `import styles from '../styles/${kebabCase}.module.css';\n`
@@ -124,17 +124,17 @@ export function buildModuleFiles(
   });
 
   // 6. Entry point index file
-  // TS output uses ".js" specifiers (NodeNext resolution); plain JS keeps the real extension.
-  const componentImportExt = isTs ? "js" : componentExt;
-  const scriptImportExt = isTs ? "js" : scriptExt;
+  // TS output uses extensionless specifiers (bundler resolution); plain JS keeps the real extension.
+  const componentImportExt = isTs ? "" : `.${componentExt}`;
+  const scriptImportExt = isTs ? "" : `.${scriptExt}`;
 
   const indexLines = [
-    `export { ${pascalCase} } from './components/${pascalCase}.${componentImportExt}';`,
-    `export { ${hookName} } from './hooks/${hookName}.${scriptImportExt}';`,
+    `export { ${pascalCase} } from './components/${pascalCase}${componentImportExt}';`,
+    `export { ${hookName} } from './hooks/${hookName}${scriptImportExt}';`,
   ];
   if (isTs) {
     indexLines.push(
-      `export type { ${pascalCase}Props } from './types/${kebabCase}.types.js';`,
+      `export type { ${pascalCase}Props } from './types/${kebabCase}.types';`,
     );
   }
 

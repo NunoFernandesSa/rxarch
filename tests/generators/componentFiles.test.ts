@@ -24,6 +24,8 @@ describe("buildComponentFiles", () => {
     ]);
     const c = files.find((f) => f.filePath.endsWith("Button.tsx"))!;
     expect(c.content).toContain("className={styles.container}");
+    expect(c.content).toContain("import type { ButtonProps } from './types';");
+    expect(c.content).not.toContain(".js'");
   });
   it("omits types for JS", () => {
     expect(
