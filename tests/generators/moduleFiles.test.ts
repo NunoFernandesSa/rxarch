@@ -37,6 +37,14 @@ describe("buildModuleFiles", () => {
     );
     expect(index.content).not.toContain(".js'");
   });
+  it("adds 'use client' to the hook for Next.js only", () => {
+    const hook = (c: RxarchConfig) =>
+      buildModuleFiles(dir, names, c).find((f) =>
+        f.filePath.endsWith("useUserProfile.ts"),
+      )!.content;
+    expect(hook(config({ framework: "nextjs" }))).toContain("'use client';");
+    expect(hook(config())).not.toContain("use client");
+  });
   it("omits types and type exports for JS", () => {
     const files = buildModuleFiles(dir, names, config({ language: "js" }));
     expect(rel(files)).not.toContain(
