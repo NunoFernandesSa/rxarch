@@ -25,16 +25,17 @@ describe("buildModuleFiles", () => {
       "user-profile/index.ts",
     ]);
   });
-  it("writes .js specifiers in the index entry point", () => {
+  it("writes extensionless specifiers in the index entry point", () => {
     const index = buildModuleFiles(dir, names, config()).find((f) =>
       f.filePath.endsWith("index.ts"),
     )!;
     expect(index.content).toContain(
-      "export { UserProfile } from './components/UserProfile.js';",
+      "export { UserProfile } from './components/UserProfile';",
     );
     expect(index.content).toContain(
-      "export { useUserProfile } from './hooks/useUserProfile.js';",
+      "export { useUserProfile } from './hooks/useUserProfile';",
     );
+    expect(index.content).not.toContain(".js'");
   });
   it("omits types and type exports for JS", () => {
     const files = buildModuleFiles(dir, names, config({ language: "js" }));

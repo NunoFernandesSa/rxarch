@@ -43,7 +43,7 @@ export function buildComponentFiles(
   // 2. Component
   const componentParams = isTs ? `{ id }: ${pascalCase}Props` : `{ id }`;
   const propsImport = isTs
-    ? `import type { ${pascalCase}Props } from './types.js';\n`
+    ? `import type { ${pascalCase}Props } from './types';\n`
     : "";
   const cssImport = includeCss
     ? `import styles from './${kebabCase}.module.css';\n`
