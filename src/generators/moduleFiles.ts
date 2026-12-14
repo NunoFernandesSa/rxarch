@@ -56,9 +56,13 @@ export function buildModuleFiles(
   });
 
   // 3. Hook
+  const clientDirective =
+    config.framework === "nextjs" ? `'use client';\n\n` : "";
   files.push({
     filePath: path.join(moduleDir, "hooks", `${hookName}.${scriptExt}`),
-    content: `import { useState } from 'react';\n\nexport function ${hookName}() {\n  const [loading, setLoading] = useState(false);\n\n  return { loading, setLoading };\n}\n`,
+    content:
+      clientDirective +
+      `import { useState } from 'react';\n\nexport function ${hookName}() {\n  const [loading, setLoading] = useState(false);\n\n  return { loading, setLoading };\n}\n`,
   });
 
   // 4. Styles CSS (if activated by config or --css, and not --no-css)
