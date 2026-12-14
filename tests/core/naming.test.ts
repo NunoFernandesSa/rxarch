@@ -17,6 +17,9 @@ describe("splitWords", () => {
   it("returns an empty array for punctuation-only input", () => {
     expect(splitWords("!!!")).toEqual([]);
   });
+  it("strips diacritics before splitting", () => {
+    expect(splitWords("données")).toEqual(["donnees"]);
+  });
 });
 
 describe("buildModuleNames", () => {
