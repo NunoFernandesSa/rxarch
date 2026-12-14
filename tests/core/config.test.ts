@@ -68,12 +68,22 @@ describe("loadConfig", () => {
     await expect(loadConfig(dir)).rejects.toThrow(/invalid JSON/);
   });
 
-  it("throws when baseDir is missing", async () => {
+  it("falls back to default baseDir when it is missing", async () => {
     await writeFile(
       path.join(dir, CONFIG_FILE_NAME),
       JSON.stringify({ framework: "react" }),
     );
-    await expect(loadConfig(dir)).rejects.toThrow(/baseDir/);
+    const config = await loadConfig(dir);
+    expect(config.baseDir).toBe(DEFAULT_CONFIG.baseDir);
+  });
+
+  it("falls back to default baseDir when it is empty", async () => {
+    await writeFile(
+      path.join(dir, CONFIG_FILE_NAME),
+      JSON.stringify({ baseDir: "   " }),
+    );
+    const config = await loadConfig(dir);
+    expect(config.baseDir).toBe(DEFAULT_CONFIG.baseDir);
   });
 
   it("falls back to defaults for invalid field values", async () => {

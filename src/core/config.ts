@@ -76,11 +76,10 @@ export async function loadConfig(rootDir: string): Promise<RxarchConfig> {
 
   const obj = parsed as Partial<RxarchConfig>;
 
-  if (typeof obj.baseDir !== "string" || obj.baseDir.trim() === "") {
-    throw new Error(
-      `${CONFIG_FILE_NAME} must define a non-empty "baseDir" property.`,
-    );
-  }
+  const baseDir =
+    typeof obj.baseDir === "string" && obj.baseDir.trim() !== ""
+      ? obj.baseDir.trim()
+      : DEFAULT_CONFIG.baseDir;
 
   const componentsDir =
     typeof obj.componentsDir === "string" && obj.componentsDir.trim() !== ""
@@ -105,7 +104,7 @@ export async function loadConfig(rootDir: string): Promise<RxarchConfig> {
       : DEFAULT_CONFIG.styles;
 
   return {
-    baseDir: obj.baseDir.trim(),
+    baseDir,
     componentsDir,
     framework,
     language,
