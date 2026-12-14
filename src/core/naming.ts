@@ -6,6 +6,8 @@ import { ModuleNames } from "../types/types.js";
  */
 export function splitWords(input: string): string[] {
   return input
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[^a-zA-Z0-9]+/g, " ")
@@ -25,6 +27,12 @@ export function buildModuleNames(rawName: string): ModuleNames {
 
   if (words.length === 0) {
     throw new Error("Module name is invalid.");
+  }
+
+  if (!/^[a-zA-Z]/.test(words[0])) {
+    throw new Error(
+      `Module name "${rawName}" is invalid. It must start with a letter (e.g. "twoFa" instead of "2fa").`,
+    );
   }
 
   const kebabCase = words.join("-");
