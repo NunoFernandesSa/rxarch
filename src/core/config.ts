@@ -56,7 +56,16 @@ export async function loadConfig(rootDir: string): Promise<RxarchConfig> {
   const exists = await pathOrFileExists(configPath);
 
   if (!exists) {
-    return DEFAULT_CONFIG;
+    const framework = await detectFramework(rootDir);
+    const language = await detectLanguage(rootDir);
+    const styles: StyleMode =
+      framework === "react-native" ? "none" : DEFAULT_CONFIG.styles;
+    return {
+      ...DEFAULT_CONFIG,
+      framework,
+      language,
+      styles,
+    };
   }
 
   const raw = await readFile(configPath, "utf8");

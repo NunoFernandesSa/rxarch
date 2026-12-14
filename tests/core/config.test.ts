@@ -63,6 +63,16 @@ describe("loadConfig", () => {
     await expect(loadConfig(dir)).resolves.toEqual(DEFAULT_CONFIG);
   });
 
+  it("auto-detects react-native without a config file", async () => {
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({ dependencies: { "react-native": "0.0.0" } }),
+    );
+    const config = await loadConfig(dir);
+    expect(config.framework).toBe("react-native");
+    expect(config.styles).toBe("none");
+  });
+
   it("throws on invalid JSON", async () => {
     await writeFile(path.join(dir, CONFIG_FILE_NAME), "{not json");
     await expect(loadConfig(dir)).rejects.toThrow(/invalid JSON/);
