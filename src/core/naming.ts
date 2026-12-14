@@ -27,6 +27,12 @@ export function buildModuleNames(rawName: string): ModuleNames {
     throw new Error("Module name is invalid.");
   }
 
+  if (!/^[a-zA-Z]/.test(words[0])) {
+    throw new Error(
+      `Module name "${rawName}" is invalid. It must start with a letter (e.g. "twoFa" instead of "2fa").`,
+    );
+  }
+
   const kebabCase = words.join("-");
 
   const pascalCase = words
