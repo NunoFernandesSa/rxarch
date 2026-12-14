@@ -26,7 +26,7 @@ A CLI scaffolder that standardizes and speeds up file generation in **React**, *
 
 ## Installation
 
-> Requires **Node.js 22 or later**.
+> Requires **Node.js 22.12.0 or later**.
 
 ```bash
 # Install globally
