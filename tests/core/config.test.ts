@@ -151,6 +151,14 @@ describe("resolveModulesDir", () => {
       path.join(dir, "modules"),
     );
   });
+
+  it("never uses app/ for nextjs", async () => {
+    await mkdir(path.join(dir, "app"));
+    const next = { ...DEFAULT_CONFIG, framework: "nextjs" as const };
+    await expect(resolveModulesDir(dir, next)).resolves.toBe(
+      path.join(dir, "modules"),
+    );
+  });
 });
 
 describe("resolveComponentsDir", () => {
@@ -164,6 +172,14 @@ describe("resolveComponentsDir", () => {
     await mkdir(path.join(dir, "app"));
     const rn = { ...DEFAULT_CONFIG, framework: "react-native" as const };
     await expect(resolveComponentsDir(dir, rn)).resolves.toBe(
+      path.join(dir, "components"),
+    );
+  });
+
+  it("never uses app/ for nextjs", async () => {
+    await mkdir(path.join(dir, "app"));
+    const next = { ...DEFAULT_CONFIG, framework: "nextjs" as const };
+    await expect(resolveComponentsDir(dir, next)).resolves.toBe(
       path.join(dir, "components"),
     );
   });
