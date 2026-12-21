@@ -1,6 +1,6 @@
 {
   "name": "rxarch",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Scaffold feature modules and components for React, Next.js, and React Native. Auto-detects your framework, language, and styling.",
   "type": "module",
   "repository": {
